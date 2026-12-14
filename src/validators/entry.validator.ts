@@ -17,7 +17,9 @@ function jsonOk(v: unknown, depth = 0, budget = { n: 0 }): boolean {
 
 /** Field wajib tidak boleh kosong / hanya spasi (setelah transformasi & sanitasi). */
 function nonBlank(f: FieldDef, schema: z.ZodTypeAny): z.ZodTypeAny {
-  return f.required ? schema.refine((v: string) => v.trim().length > 0, 'This field is required') : schema;
+  return f.required
+    ? schema.refine((v: unknown) => typeof v === 'string' && v.trim().length > 0, 'This field is required')
+    : schema;
 }
 
 function fieldZod(f: FieldDef): z.ZodTypeAny {
