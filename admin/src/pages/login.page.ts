@@ -21,8 +21,8 @@ async function provisionSso(slot: HTMLElement): Promise<void> {
 }
 
 export function loginView(onDone: () => void): HTMLElement {
-  const email = h('input', { class: 'input', id: 'email', type: 'email', autocomplete: 'username', required: true, autofocus: true });
-  const pw = h('input', { class: 'input', id: 'password', type: 'password', autocomplete: 'current-password', required: true, maxLength: 128 });
+  const email = h('input', { class: 'input', id: 'email', type: 'email', autocomplete: 'username', required: true, autofocus: true, placeholder: 'you@example.com' });
+  const pw = h('input', { class: 'input', id: 'password', type: 'password', autocomplete: 'current-password', required: true, maxLength: 128, placeholder: 'Your password' });
   const err = h('p', { class: 'error-text', role: 'alert' });
   const btn = h('button', { class: 'btn primary block', type: 'submit' }, 'Sign in');
   const form = h('form', { class: 'stack lg', novalidate: true, onsubmit: async (e: Event) => {

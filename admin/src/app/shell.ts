@@ -1,6 +1,6 @@
 import { api, can, canAnyOn, state } from '../core/index.js';
 import { loadPrefs, savePrefs } from '../core/prefs.js';
-import { clear, h, icon, type IconName } from '../components/index.js';
+import { clear, confirmBox, h, icon, type IconName } from '../components/index.js';
 import { currentPath } from './location.js';
 
 export interface Shell { rail: HTMLElement; main: HTMLElement }
@@ -33,7 +33,16 @@ export function renderRail(rail: HTMLElement, onSignOut: () => void): void {
     h('div', { class: 'rail-foot' },
       navLink('#/account', state.me?.name ?? 'Account', 'sliders'),
       h('p', { class: 'rail-role' }, state.me?.role.name),
-      h('button', { class: 'nav-link as-btn', onclick: async () => { try { await api('POST', '/api/auth/logout'); } finally { onSignOut(); } } }, icon('logout', 18), h('span', null, 'Sign out'))));
+      h('button', { class: 'nav-link as-btn', onclick: async () => {
+        const ok = await confirmBox({
+          title: 'Sign out?',
+          message: 'Your session will end on this device and you will need to sign in again.',
+          confirm: 'Sign out',
+          danger: true,
+        });
+        if (!ok) return;
+        try { await api('POST', '/api/auth/logout'); } finally { onSignOut(); }
+      } }, icon('logout', 18), h('span', null, 'Sign out'))));
 }
 
 export function mountShell(root: HTMLElement, onSignOut: () => void): Shell {

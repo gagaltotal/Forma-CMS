@@ -212,7 +212,17 @@ describe('Panel admin (jsdom, bundel asli)', () => {
     setVal(cur!, STRONG); setVal(nw!, 'Another-Strong-Pass-77'); setVal(again!, 'Another-Strong-Pass-77');
     q<HTMLFormElement>('main form')!.dispatchEvent(new win.Event('submit', { cancelable: true, bubbles: true }));
     await waitFor(() => doc.getElementById('toasts')?.textContent?.includes('Password changed'), 'password diganti');
-    byText('.nav-link span', 'Sign out')!.closest('button')!.click();
+    const signOutBtn = () => byText('.nav-link span', 'Sign out')!.closest('button')!;
+    // Batal: sesi tetap aktif.
+    signOutBtn().click();
+    await waitFor(() => q('.dialog'), 'dialog konfirmasi sign out');
+    byText('.dialog footer button', 'Cancel')!.click();
+    await waitFor(() => !q('.dialog'), 'dialog ditutup');
+    assert.ok(q('.rail'), 'tetap masuk setelah membatalkan sign out');
+    // Konfirmasi: sesi berakhir dan kembali ke layar login.
+    signOutBtn().click();
+    await waitFor(() => q('.dialog'), 'dialog konfirmasi sign out');
+    byText('.dialog footer button', 'Sign out')!.click();
     await waitFor(() => q('.login-card'), 'layar login');
   });
 

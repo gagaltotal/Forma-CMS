@@ -51,3 +51,103 @@
     @apply prose prose-invert max-w-none prose-p:text-slate-300 prose-a:text-brand-300 prose-strong:text-white;
   }
 }
+
+/*
+ * Halaman error HTML (dipakai oleh src/middleware/error-page.ts untuk 404/401/dll.
+ * pada navigasi peramban). Gaya ditulis sebagai CSS biasa agar tidak ikut ter-purge.
+ */
+@layer components {
+  .error-body {
+    min-height: 100vh;
+    background:
+      radial-gradient(55rem 55rem at 20% -10%, rgba(99, 102, 241, 0.26), transparent 60%),
+      radial-gradient(45rem 45rem at 100% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+      linear-gradient(160deg, #020617 0%, #0b1120 45%, #0f172a 100%);
+    color: #e2e8f0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .error-page {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  .error-card {
+    width: min(520px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 40px 34px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 20px 45px -25px rgba(2, 6, 23, 0.85);
+  }
+  .error-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1, #38bdf8);
+    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.12);
+  }
+  .error-code {
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(120deg, #ffffff 0%, #c7d2fe 45%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .error-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .error-text {
+    max-width: 40ch;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .error-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .error-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .error-btn.primary {
+    border-color: transparent;
+    background: linear-gradient(90deg, #6366f1, #4f46e5);
+    color: #ffffff;
+  }
+  .error-btn.primary:hover {
+    filter: brightness(1.08);
+  }
+}

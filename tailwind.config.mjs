@@ -1,16 +1,18 @@
 /**
- * Konfigurasi Tailwind untuk LANDING PAGE PUBLIK (`/`).
+ * Konfigurasi Tailwind untuk LANDING PAGE PUBLIK (`/`) dan HALAMAN ERROR HTML.
  *
- * Kelas Tailwind hanya dipakai di `src/routes/admin-ui.routes.ts` (HTML server-side),
- * jadi `content` sengaja dibatasi ke file itu saja agar CSS hasil build tetap kecil.
- * Panel admin (`/admin/`) memakai `admin/styles.css` sendiri dan TIDAK memakai Tailwind.
+ * Kelas Tailwind hanya dipakai di `src/routes/admin-ui.routes.ts` (HTML server-side)
+ * dan `src/middleware/error-page.ts` (halaman error). Keduanya harus terdaftar di
+ * `content` supaya kelas buatan sendiri di `@layer components` ikut ter-emit (tidak
+ * ter-purge). Panel admin (`/admin/`) memakai `admin/styles.css` sendiri dan TIDAK
+ * memakai Tailwind.
  *
  * @type {import('tailwindcss').Config}
  */
 import typography from '@tailwindcss/typography';
 
 export default {
-  content: ['./src/routes/admin-ui.routes.ts'],
+  content: ['./src/routes/admin-ui.routes.ts', './src/middleware/error-page.ts'],
   theme: {
     extend: {
       fontFamily: {
