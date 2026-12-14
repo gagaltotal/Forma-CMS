@@ -36,6 +36,22 @@ publik di-seed otomatis bila database masih kosong). Tidak perlu menulis JSON ma
 
 Produksi: `npm run build && npm start` (atau Docker di bawah).
 
+## Tampilan UI
+
+![Screen Capture](https://raw.githubusercontent.com/gagaltotal/Forma-CMS/refs/heads/main/test-results/visual/home.png)
+
+![Screen Capture](https://raw.githubusercontent.com/gagaltotal/Forma-CMS/refs/heads/main/test-results/visual/login.png)
+
+![Screen Capture](https://raw.githubusercontent.com/gagaltotal/Forma-CMS/refs/heads/main/test-results/visual/admin-desktop.png)
+
+![Screen Capture](https://raw.githubusercontent.com/gagaltotal/Forma-CMS/refs/heads/main/test-results/visual/admin-desktop-dark.png)
+
+![Screen Capture](https://raw.githubusercontent.com/gagaltotal/Forma-CMS/refs/heads/main/test-results/visual/admin-mobile.png)
+
+![Screen Capture](https://raw.githubusercontent.com/gagaltotal/Forma-CMS/refs/heads/main/test-results/visual/admin-roles.png)
+
+![Screen Capture](https://raw.githubusercontent.com/gagaltotal/Forma-CMS/refs/heads/main/test-results/visual/admin-settings.png)
+
 ## Docker
 
 ```bash
